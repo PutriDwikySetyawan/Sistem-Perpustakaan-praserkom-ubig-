@@ -1,0 +1,949 @@
+@import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ========================================
+   LOGIN NESABA PERPUSTAKAAN
+
+   Warna:
+   Teal   : #0295A9
+   Teal 2 : #12ADC1
+   Yellow : #FDD037
+   White  : #FFFFFF
+======================================== */
+
+.login-page {
+    min-height: 100vh;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 380px;
+    background-color: #0295A9;
+    border-radius: 10px;
+    padding: 35px 45px 30px;
+    box-sizing: border-box;
+}
+
+.login-logo {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background-color: #FDD037;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.login-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.login-header {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+
+.login-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 5px;
+    line-height: 1.2;
+}
+
+.login-header p {
+    font-size: 11px;
+    margin: 0;
+    color: #ffffff;
+}
+
+.login-form-group {
+    margin-bottom: 8px;
+}
+
+.login-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 13px;
+    border: none;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #111936;
+    font-size: 11px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.login-input::placeholder {
+    color: #555555;
+    opacity: 1;
+}
+
+.login-input:focus {
+    outline: 2px solid #12ADC1;
+}
+
+.login-button {
+    width: 100%;
+    height: 36px;
+    margin-top: 9px;
+    border: none;
+    border-radius: 5px;
+    background-color: #FDD037;
+    color: #111936;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-button:hover {
+    background-color: #ffd94f;
+    transform: translateY(-1px);
+}
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+.login-register {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 10px;
+    color: #ffffff;
+}
+
+.login-register a {
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-register a:hover {
+    text-decoration: underline;
+}
+
+.login-alert {
+    background-color: #fff3cd;
+    color: #664d03;
+    border-radius: 5px;
+    padding: 8px;
+    margin-bottom: 10px;
+    font-size: 10px;
+}
+
+@media (max-width: 400px) {
+    .login-card {
+        max-width: 300px;
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+}
+
+.register-card {
+    max-width: 380px;
+    padding: 35px 45px 30px;
+}
+
+.register-card .login-form-group {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 400px) {
+    .register-card {
+        max-width: 100%;
+        padding: 30px 28px 25px;
+    }
+}
+
+/* ========================================
+   DASHBOARD NESABA PERPUSTAKAAN
+   ======================================== */
+
+:root {
+    --nesaba-teal: #0295A9;
+    --nesaba-teal-light: #12ADC1;
+    --nesaba-yellow: #FDD037;
+    --nesaba-white: #FFFFFF;
+    --nesaba-dark: #111936;
+    --nesaba-gray: #6c757d;
+    --nesaba-bg: #f5f9fa;
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+    background-color: var(--nesaba-bg);
+    color: var(--nesaba-dark);
+}
+
+
+/* ========================================
+   SIDEBAR (versi putih seperti gambar)
+======================================== */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+
+    background-color: var(--nesaba-white);
+    color: var(--nesaba-dark);
+
+    border-right: 1px solid #e9ecef;
+
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    z-index: 1000;
+}
+
+
+/* ========================================
+   SIDEBAR HEADER
+======================================== */
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 22px 20px;
+
+    border-bottom: 1px solid #e9ecef;
+}
+
+
+.sidebar-header h5 {
+    color: var(--nesaba-dark);
+}
+
+
+.sidebar-header small {
+    color: var(--nesaba-gray);
+}
+
+
+/* ========================================
+   SIDEBAR LOGO / AVATAR
+======================================== */
+
+.sidebar-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--nesaba-yellow);
+    color: var(--nesaba-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    overflow: hidden;
+    font-weight: 700;
+}
+
+.sidebar-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ========================================
+   SIDEBAR MENU
+======================================== */
+
+.sidebar-menu {
+    padding: 25px 15px;
+
+    flex: 1;
+}
+
+
+.sidebar-label {
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: #adb5bd;
+
+    margin: 0 10px 10px;
+}
+
+
+/* ========================================
+   SIDEBAR LINK
+======================================== */
+
+.sidebar-link {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 12px 14px;
+
+    margin-bottom: 5px;
+
+    border-radius: 8px;
+
+    color: var(--nesaba-gray);
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: all 0.2s ease;
+}
+
+
+.sidebar-link .sidebar-icon {
+    color: var(--nesaba-teal);
+}
+
+
+.sidebar-link:hover {
+    background-color: #f1f5ff;
+
+    color: var(--nesaba-teal);
+}
+
+
+.sidebar-link.active {
+    background-color: #eef1f4;
+
+    color: var(--nesaba-dark);
+
+    font-weight: 600;
+}
+
+
+/* ========================================
+   SIDEBAR ICON
+======================================== */
+
+.sidebar-icon {
+    width: 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 16px;
+}
+
+
+/* ========================================
+   SIDEBAR BOTTOM
+======================================== */
+
+.sidebar-bottom {
+    padding: 15px;
+
+    border-top: 1px solid #e9ecef;
+}
+
+
+/* ========================================
+   USER SIDEBAR
+======================================== */
+
+.sidebar-user {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px;
+
+    margin-bottom: 10px;
+
+    background-color: #f8f9fa;
+
+    border-radius: 8px;
+}
+
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    background-color: var(--nesaba-yellow);
+
+    color: var(--nesaba-dark);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+    overflow: hidden;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.user-info {
+    min-width: 0;
+}
+
+
+.user-info strong {
+    display: block;
+
+    font-size: 13px;
+
+    color: var(--nesaba-dark);
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.user-info small {
+    font-size: 11px;
+
+    color: var(--nesaba-gray);
+}
+
+
+/* ========================================
+   LOGOUT
+======================================== */
+
+.sidebar-logout {
+    background: transparent;
+
+    color: var(--nesaba-teal);
+
+    cursor: pointer;
+
+    text-align: left;
+}
+
+
+.sidebar-logout:hover {
+    background-color: #f1f5ff;
+
+    color: var(--nesaba-teal);
+}
+
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.main-content {
+    margin-left: 250px;
+
+    min-height: 100vh;
+
+    background-color: var(--nesaba-bg);
+}
+
+
+/* ========================================
+   TOPBAR
+======================================== */
+
+.topbar {
+    height: 80px;
+    background-color: var(--nesaba-teal);
+    border-bottom: none;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.topbar-toggle {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.4rem;
+    margin-right: 15px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+}
+
+.topbar-date {
+    font-weight: 600;
+    color: #fff;
+}
+
+.topbar-greeting {
+    color: #fff;
+    font-weight: 500;
+}
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.content {
+    padding: 30px;
+}
+
+
+/* ========================================
+   PAGE TITLE CARD (kotak putih "Dashboard")
+======================================== */
+
+.page-title-card {
+    background-color: var(--nesaba-white);
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.page-title-card h2 {
+    font-weight: 700;
+    color: var(--nesaba-dark);
+    margin: 0;
+}
+
+
+/* ========================================
+   DASHBOARD HEADER
+======================================== */
+
+.content h2 {
+    color: var(--nesaba-dark);
+}
+
+
+.content h4 {
+    color: var(--nesaba-dark);
+}
+
+
+/* ========================================
+   CARD
+======================================== */
+
+.content .card {
+    background-color: var(--nesaba-white);
+
+    border-radius: 12px;
+
+    border: none;
+
+    transition: all 0.2s ease;
+}
+
+
+/* ========================================
+   WELCOME CARD
+======================================== */
+
+.content .card.mb-4 {
+    border-left: 5px solid var(--nesaba-teal);
+}
+
+
+/* ========================================
+   BADGE ROLE
+======================================== */
+
+.badge.bg-primary {
+    background-color: var(--nesaba-teal) !important;
+
+    color: white;
+}
+
+
+/* ========================================
+   STATISTIK ICON
+======================================== */
+
+.content .text-primary {
+    color: var(--nesaba-teal) !important;
+}
+
+
+/* ========================================
+   STATISTIK CARD
+======================================== */
+
+.content .row.g-4 > div > .card {
+    border-top: 3px solid var(--nesaba-teal);
+}
+
+
+.content .row.g-4 > div > .card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(2, 149, 169, 0.12) !important;
+}
+
+
+/* ========================================
+   ANGKA STATISTIK
+======================================== */
+
+.content .card h2 {
+    color: var(--nesaba-dark);
+}
+
+
+/* ========================================
+   MENU CEPAT
+======================================== */
+
+.menu-card {
+    transition: all 0.2s ease;
+
+    border-top: 3px solid var(--nesaba-yellow) !important;
+}
+
+
+.menu-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 25px rgba(2, 149, 169, 0.15) !important;
+}
+
+
+/* ========================================
+   MENU ICON
+======================================== */
+
+.menu-card .text-primary {
+    color: var(--nesaba-teal) !important;
+}
+
+
+/* ========================================
+   MENU TITLE
+======================================== */
+
+.menu-card h5 {
+    color: var(--nesaba-dark) !important;
+}
+
+
+/* ========================================
+   STAT CARD (versi teal solid seperti gambar)
+======================================== */
+
+.stat-card {
+    background-color: var(--nesaba-teal);
+    border-radius: 14px;
+    color: var(--nesaba-white);
+    padding: 1.25rem;
+    height: 100%;
+    border-top: none !important;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(2, 149, 169, 0.25) !important;
+}
+
+.stat-icon-box {
+    width: 48px;
+    height: 48px;
+    background-color: var(--nesaba-yellow);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;          /* naik dari 1.4rem */
+    color: var(--nesaba-teal);
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0;
+    color: var(--nesaba-white) !important;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    color: var(--nesaba-white);
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .sidebar {
+        width: 70px;
+    }
+
+    .sidebar-header {
+        justify-content: center;
+
+        padding: 15px 10px;
+    }
+
+    .sidebar-header > div:last-child,
+    .sidebar-label,
+    .sidebar-link span:last-child,
+    .user-info {
+        display: none;
+    }
+
+    .sidebar-link {
+        justify-content: center;
+
+        padding: 12px;
+    }
+
+    .sidebar-bottom {
+        padding: 10px;
+    }
+
+    .sidebar-user {
+        justify-content: center;
+    }
+
+    .main-content {
+        margin-left: 70px;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+}
+/* ======================================== 
+   TOMBOL TAMBAH (biru/teal kecil di sebelah judul)
+======================================== */
+.btn-tambah {
+    background-color: var(--nesaba-teal-light);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 6px;
+    border: none;
+}
+.btn-tambah:hover { background-color: var(--nesaba-teal); color: #fff; }
+
+/* ========================================
+   KOTAK PENCARIAN
+======================================== */
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.search-input {
+    border: none;
+    padding: 6px 12px;
+    font-size: 13px;
+    outline: none;
+    min-width: 200px;
+}
+.search-btn {
+    background-color: var(--nesaba-teal);
+    color: #fff;
+    border: none;
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+}
+
+/* ========================================
+   TABEL BUKU
+======================================== */
+.table-buku thead th {
+    font-size: 12px;
+    color: #6c757d;
+    font-weight: 600;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 10px;
+}
+.table-buku td {
+    font-size: 13px;
+    color: var(--nesaba-dark);
+    border-bottom: 1px solid #f1f3f5;
+}
+
+/* ========================================
+   ICON ACTION (hapus = merah, edit = teal)
+======================================== */
+.btn-icon {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    padding: 4px 6px;
+    display: inline-flex;
+}
+.btn-hapus { color: #dc3545; }
+.btn-hapus:hover { color: #a71d2a; }
+.btn-edit { color: var(--nesaba-teal); }
+.btn-edit:hover { color: var(--nesaba-teal-light); }
+
+/* ========================================
+   BADGE STATUS PEMINJAMAN (outline)
+======================================== */
+.badge-status {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: transparent;
+    border: 1.5px solid;
+}
+.badge-dipinjam {
+    color: #FDA637;
+    border-color: #FDA637;
+}
+.badge-selesai {
+    color: var(--nesaba-teal);
+    border-color: var(--nesaba-teal);
+}
+
+.alert-sukses-pinjam {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #E6F7F1;
+    border: 1px solid #0295A9;
+    color: #0295A9;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-weight: 500;
+}
+
+.alert-sukses-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    background-color: #0295A9;
+    color: #fff;
+    font-size: 16px;
+}
+.card-buku-disabled {
+    opacity: 0.5;
+    filter: grayscale(60%);
+}
+
+.card-buku-disabled .btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+.text-tahun-terbit {
+    color: var(--nesaba-teal);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.page-title-card .row > [class*="col-"] {
+    margin-bottom: 20px; /* jarak antar baris card lebih lega */
+}
+
+.page-title-card .card {
+    border-radius: 14px;
+    border: 1px solid #eef0f2;
+}
+/* ========================================
+   EFEK CARD MELAYANG DI ATAS TOPBAR
+   berlaku di semua halaman (Dashboard, Buku, Peminjaman, dll)
+======================================== */
+.content > .page-title-card:first-child {
+    margin-top: -45px;
+    margin-bottom: 18px;   /* ← tambahan: jarak ke card isi di bawahnya */
+    position: relative;
+    z-index: 2;
+}
