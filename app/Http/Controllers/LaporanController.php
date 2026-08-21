@@ -54,7 +54,7 @@ class LaporanController extends Controller
         return Peminjaman::with(['buku', 'anggota'])
             ->when($keyword, function ($query) use ($keyword) {
                 $query->whereHas('anggota', fn ($q) => $q->where('nama', 'like', "%{$keyword}%"))
-                      ->orWhereHas('buku', fn ($q) => $q->where('judul_buku', 'like', "%{$keyword}%"));
+                      ->orWhereHas('buku', fn ($q) => $q->where('judul_buku_X', 'like', "%{$keyword}%"));
             })
             // filter range tanggal pinjam, kalau diisi
             ->when($tanggalPinjam, fn ($query) => $query->whereDate('tanggal_pinjam', '>=', $tanggalPinjam))

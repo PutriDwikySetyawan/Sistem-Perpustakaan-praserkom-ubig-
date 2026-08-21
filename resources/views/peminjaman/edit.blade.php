@@ -45,7 +45,7 @@
 
         <div class="mb-3">
             <label class="form-label fw-semibold">Buku</label>
-            <input type="text" class="form-control" value="{{ $peminjaman->buku->judul_buku }}" disabled>
+            <input type="text" class="form-control" value="{{ $peminjaman->buku->judul_buku_X }}" disabled>
         </div>
 
         <div class="mb-3">

@@ -41,9 +41,9 @@
         <div class="col-md-4 mb-3">
             <div class="card h-100 shadow-sm {{ $sedangDipinjam ? 'card-buku-disabled' : '' }}"
                  style="cursor:pointer;"
-                 onclick="showDetailBuku({{ $buku->id_buku }}, @js($buku->judul_buku), @js($buku->penulis), @js($buku->penerbit), {{ $buku->tahun_terbit }}, {{ $sedangDipinjam ? 'true' : 'false' }})">
+                 onclick="showDetailBuku({{ $buku->id_buku }}, @js($buku->judul_buku_X), @js($buku->penulis), @js($buku->penerbit), {{ $buku->tahun_terbit }}, {{ $sedangDipinjam ? 'true' : 'false' }})">
                 <div class="card-body">
-                    <h6 class="fw-bold mb-1">{{ $buku->judul_buku }}</h6>
+                    <h6 class="fw-bold mb-1">{{ $buku->judul_buku_X }}</h6>
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="text-muted">{{ $buku->penulis }}</span>
@@ -57,7 +57,7 @@
                         </button>
                     @else
                         <button type="button" class="btn btn-tambah w-100"
-                                onclick="event.stopPropagation(); confirmPinjam({{ $buku->id_buku }}, @js($buku->judul_buku))">
+                                onclick="event.stopPropagation(); confirmPinjam({{ $buku->id_buku }}, @js($buku->judul_buku_X))">
                             Pinjam
                         </button>
                     @endif

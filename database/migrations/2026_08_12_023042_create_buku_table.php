@@ -16,7 +16,7 @@ return new class extends Migration
         $table->id('id_buku');
 
         //data buku
-        $table->string('judul_buku', 255);
+        $table->string('judul_buku_X', 255);
         $table->string('penulis', 100);
         $table->string('penerbit', 100);
         $table->year('tahun_terbit');

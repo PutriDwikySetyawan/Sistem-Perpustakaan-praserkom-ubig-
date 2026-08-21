@@ -65,10 +65,10 @@
                             <td>{{ $peminjaman->anggota->nama }}</td>
                         @endif
 
-                        <td>{{ $peminjaman->buku->judul_buku }}</td>
+                        <td>{{ $peminjaman->buku->judul_buku_X }}</td>
                         <td>{{ \Carbon\Carbon::parse($peminjaman->tanggal_pinjam)->translatedFormat('d F Y') }}</td>
                         <td>{{ \Carbon\Carbon::parse($peminjaman->tanggal_kembali)->translatedFormat('d F Y') }}</td>
-                       <td>
+                    <td>
                     {{-- badge outline, label "Selesai" walau value DB tetap "Dikembalikan" --}}
                     <span class="badge-status {{ $peminjaman->status === 'Dipinjam' ? 'badge-dipinjam' : 'badge-selesai' }}">
                         {{ $peminjaman->status === 'Dipinjam' ? 'Dipinjam' : 'Selesai' }}

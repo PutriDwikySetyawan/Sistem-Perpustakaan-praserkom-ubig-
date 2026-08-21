@@ -30,7 +30,7 @@
     <div class="mb-4">
         <div class="row mb-2">
             <div class="col-4 col-md-3 text-muted fw-semibold">Judul Buku</div>
-            <div class="col-8 col-md-9">: {{ $buku->judul_buku }}</div>
+            <div class="col-8 col-md-9">: {{ $buku->judul_buku_X }}</div>
         </div>
 
         <div class="row mb-2">

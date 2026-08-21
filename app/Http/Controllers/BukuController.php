@@ -16,11 +16,11 @@ class BukuController extends Controller
         $keyword = $request->query('cari');
 
         $bukus = Buku::when($keyword, function ($query) use ($keyword) {
-                $query->where('judul_buku', 'like', "%{$keyword}%")
+                $query->where('judul_buku_X', 'like', "%{$keyword}%")
                       ->orWhere('penulis', 'like', "%{$keyword}%")
                       ->orWhere('penerbit', 'like', "%{$keyword}%");
             })
-            ->orderBy('judul_buku')
+            ->orderBy('judul_buku_X')
             ->paginate(10)
             ->withQueryString();
 
@@ -43,7 +43,7 @@ class BukuController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'judul_buku'   => 'required|string|max:255',
+            'judul_buku_X'   => 'required|string|max:255',
             'penulis'      => 'required|string|max:100',
             'penerbit'     => 'required|string|max:100',
             'tahun_terbit' => 'required|digits:4|integer|min:1900|max:' . date('Y'),
@@ -53,7 +53,7 @@ class BukuController extends Controller
 
         // buat data buku (fillable-nya cuma 4 kolom ini, kategori dipisah)
         $buku = Buku::create([
-            'judul_buku'   => $validated['judul_buku'],
+            'judul_buku_X'   => $validated['judul_buku_X'],
             'penulis'      => $validated['penulis'],
             'penerbit'     => $validated['penerbit'],
             'tahun_terbit' => $validated['tahun_terbit'],
@@ -87,7 +87,7 @@ class BukuController extends Controller
     public function update(Request $request, Buku $buku)
     {
         $validated = $request->validate([
-            'judul_buku'   => 'required|string|max:255',
+            'judul_buku_X'   => 'required|string|max:255',
             'penulis'      => 'required|string|max:100',
             'penerbit'     => 'required|string|max:100',
             'tahun_terbit' => 'required|digits:4|integer|min:1900|max:' . date('Y'),
@@ -96,7 +96,7 @@ class BukuController extends Controller
         ]);
 
         $buku->update([
-            'judul_buku'   => $validated['judul_buku'],
+            'judul_buku_X'   => $validated['judul_buku_X'],
             'penulis'      => $validated['penulis'],
             'penerbit'     => $validated['penerbit'],
             'tahun_terbit' => $validated['tahun_terbit'],

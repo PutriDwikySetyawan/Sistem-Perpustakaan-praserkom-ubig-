@@ -725,7 +725,26 @@ body {
     opacity: 0.9;
     color: var(--nesaba-white);
 }
+.stat-card-biru {
+    background-color: var(--nesaba-teal) !important;
+}
 
+.stat-card-biru .stat-title {
+    color: var(--nesaba-white) !important;
+}
+
+.stat-card-biru .stat-number {
+    color: var(--nesaba-white) !important;
+}
+
+.stat-card-danger {
+    background-color: #E53935; /* merah, bisa disesuaikan */
+}
+
+.stat-card-danger .stat-icon-box {
+    background-color: var(--nesaba-yellow); /* opsional biar icon box tetap kontras */
+    color: #E53935;
+}
 
 /* ========================================
    RESPONSIVE
@@ -811,6 +830,20 @@ body {
     border: none;
 }
 .btn-tambah:hover { background-color: var(--nesaba-teal); color: #fff; }
+
+.btn-refresh {
+    background-color: red;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 6px;
+    border: none;
+}
+.btn-refresh:hover {
+    background-color: red;
+    border-color: red;
+}
 
 /* ========================================
    KOTAK PENCARIAN

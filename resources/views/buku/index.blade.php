@@ -21,11 +21,15 @@
 
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
 
-        <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center gap-3">
             <h2 class="fw-bold mb-0">Buku</h2>
 
             <a href="{{ route('buku.create') }}" class="btn btn-tambah">
                 Tambah
+            </a>
+
+             <a href="{{('') }}" class="btn btn-refresh">
+                Refresh Halaman
             </a>
         </div>
 
@@ -71,7 +75,7 @@
                 @forelse ($bukus as $buku)
                     <tr>
                         <td><input type="checkbox" name="selected[]" value="{{ $buku->id_buku }}"></td>
-                        <td>{{ $buku->judul_buku }}</td>
+                        <td>{{ $buku->judul_buku_X }}</td>
                         <td>{{ $buku->penulis }}</td>
                         <td>{{ $buku->penerbit }}</td>
                         <td>{{ $buku->tahun_terbit }}</td>

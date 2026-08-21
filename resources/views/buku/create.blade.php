@@ -52,12 +52,12 @@
     <form action="{{ route('buku.store') }}" method="POST">
         @csrf
 
-        {{-- Input: Nama Buku -> kolom judul_buku sesuai model --}}
+        {{-- Input: Nama Buku -> kolom judul_buku_X sesuai model --}}
         <div class="mb-3">
-            <label for="judul_buku" class="form-label fw-semibold">Nama Buku</label>
-            <input type="text" name="judul_buku" id="judul_buku"
-                   class="form-control @error('judul_buku') is-invalid @enderror"
-                   value="{{ old('judul_buku') }}">
+            <label for="judul_buku_X" class="form-label fw-semibold">Nama Buku</label>
+            <input type="text" name="judul_buku_X" id="judul_buku_X"
+                   class="form-control @error('judul_buku_X') is-invalid @enderror"
+                   value="{{ old('judul_buku_X') }}">
         </div>
 
         {{-- Input: Penulis --}}

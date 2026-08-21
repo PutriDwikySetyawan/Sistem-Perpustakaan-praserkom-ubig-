@@ -19,7 +19,7 @@ class Buku extends Model
 
     // Kolom yang boleh diisi
     protected $fillable = [
-        'judul_buku',
+        'judul_buku_X',
         'penulis',
         'penerbit',
         'tahun_terbit',

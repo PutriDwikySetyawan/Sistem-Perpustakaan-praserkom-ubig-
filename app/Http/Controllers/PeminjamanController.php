@@ -30,7 +30,7 @@ class PeminjamanController extends Controller
             $peminjamans = Peminjaman::with(['buku', 'anggota'])
                 ->when($keyword, function ($query) use ($keyword) {
                     $query->whereHas('anggota', fn ($q) => $q->where('nama', 'like', "%{$keyword}%"))
-                          ->orWhereHas('buku', fn ($q) => $q->where('judul_buku', 'like', "%{$keyword}%"));
+                          ->orWhereHas('buku', fn ($q) => $q->where('judul_buku_X', 'like', "%{$keyword}%"));
                 })
                 ->orderByDesc('tanggal_pinjam')
                 ->paginate(10)
@@ -51,8 +51,8 @@ class PeminjamanController extends Controller
     $bukus = Buku::withCount(['peminjaman as sedang_dipinjam' => function ($query) {
             $query->where('status', 'Dipinjam');
         }])
-        ->when($keyword, fn ($query) => $query->where('judul_buku', 'like', "%{$keyword}%"))
-        ->orderBy('judul_buku')
+        ->when($keyword, fn ($query) => $query->where('judul_buku_X', 'like', "%{$keyword}%"))
+        ->orderBy('judul_buku_X')
         ->get();
 
     return view('peminjaman.create', compact('bukus', 'keyword'));
@@ -78,7 +78,7 @@ class PeminjamanController extends Controller
 
     return redirect()
         ->route('peminjaman.create')
-        ->with('success', "Selamat, Anda telah berhasil meminjam buku {$buku->judul_buku}. Durasi Peminjaman Buku Hanya Selama 1 Minggu.");
+        ->with('success', "Selamat, Anda telah berhasil meminjam buku {$buku->judul_buku_X}. Durasi Peminjaman Buku Hanya Selama 1 Minggu.");
 }
 
     // ========================================

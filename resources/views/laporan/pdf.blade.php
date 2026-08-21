@@ -36,7 +36,7 @@
                 <tr>
                     <td>{{ $i + 1 }}</td>
                     <td>{{ $laporan->anggota->nama }}</td>
-                    <td>{{ $laporan->buku->judul_buku }}</td>
+                    <td>{{ $laporan->buku->judul_buku_X }}</td>
                     <td>{{ \Carbon\Carbon::parse($laporan->tanggal_pinjam)->translatedFormat('d F Y') }}</td>
                     <td>{{ \Carbon\Carbon::parse($laporan->tanggal_kembali)->translatedFormat('d F Y') }}</td>
                     <td class="{{ $laporan->status === 'Dipinjam' ? 'badge-dipinjam' : 'badge-selesai' }}">

@@ -61,10 +61,10 @@
         {{-- Input: Nama Buku
              old() diprioritaskan (kalau validasi gagal), fallback ke data $buku --}}
         <div class="mb-3">
-            <label for="judul_buku" class="form-label fw-semibold">Nama Buku</label>
-            <input type="text" name="judul_buku" id="judul_buku"
-                   class="form-control @error('judul_buku') is-invalid @enderror"
-                   value="{{ old('judul_buku', $buku->judul_buku) }}">
+            <label for="judul_buku_X" class="form-label fw-semibold">Nama Buku</label>
+            <input type="text" name="judul_buku_X" id="judul_buku_X"
+                   class="form-control @error('judul_buku_X') is-invalid @enderror"
+                   value="{{ old('judul_buku_X', $buku->judul_buku_X) }}">
         </div>
 
         {{-- Input: Penulis --}}
